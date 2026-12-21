@@ -1,5 +1,7 @@
 # Telegram → ChatGPT Dot setup skill
 
+**Дополнение:** [как подключить ChatGPT Dot к выбранным чатам Telegram Business](docs/telegram-business-addon.md). Это отдельный сценарий для существующей переписки; инструкция ниже остаётся для лички с отдельным ботом.
+
 Скилл ведёт агента по подключению лички отдельного Telegram-бота к вашему ChatGPT Dot через [Dotagram](https://github.com/evansumarosenberg/Dotagram). Ответ запускается новым сообщением, без постоянно включённого компьютера и без опроса по расписанию.
 
 ## Установка
