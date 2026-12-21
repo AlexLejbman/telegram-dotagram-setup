@@ -1,41 +1,43 @@
-# Telegram → ChatGPT Dot setup skill
+# Telegram to ChatGPT Dot: Dotagram setup skill
 
-**Дополнение:** [как подключить ChatGPT Dot к выбранным чатам Telegram Business](docs/telegram-business-addon.md). Это отдельный сценарий для существующей переписки; инструкция ниже остаётся для лички с отдельным ботом.
+Use this skill to connect the private chat of a dedicated Telegram bot to your ChatGPT Dot through [Dotagram](https://github.com/evansumarosenberg/Dotagram). An incoming message can trigger a reply without polling or leaving your computer on. The repository provides instructions, not the bridge software.
 
-Скилл ведёт агента по подключению лички отдельного Telegram-бота к вашему ChatGPT Dot через [Dotagram](https://github.com/evansumarosenberg/Dotagram). Ответ запускается новым сообщением, без постоянно включённого компьютера и без опроса по расписанию.
+## Choose your workflow
 
-## Установка
+- **Private chat with your own bot:** use the [main setup skill](skills/telegram-dotagram-setup/SKILL.md). Start here if you want to message your Dot directly in Telegram.
+- **Selected existing Telegram Business chats:** use the [Telegram Business add-on](docs/telegram-business-addon.md). This separate scenario needs a bridge that supports connected business bots; the main skill does not enable it.
 
-Из рабочего каталога с Node.js и npm:
+**Ava is the project owner's Dot name in the examples. Use your own Dot's name.**
+
+## Install in Codex
+
+From a working directory with Node.js and npm:
+
 
 ```bash
 npx skills add AlexLejbman/telegram-dotagram-setup --skill telegram-dotagram-setup
 ```
 
-Выберите Codex в установщике. В новой сессии попросите:
+Choose Codex in the installer. In a new session, ask:
 
-> Используй $telegram-dotagram-setup. Подключи личку с моим отдельным Telegram-ботом к моему ChatGPT Dot. Сначала проведи один тест; постоянные ответы пока не включай.
+> Use $telegram-dotagram-setup to connect my dedicated Telegram bot's private chat to my ChatGPT Dot. Run one owner-only test first; leave ongoing replies off.
 
-Можно также [открыть SKILL.md](skills/telegram-dotagram-setup/SKILL.md) и дать его своему агенту как инструкцию. Установка скилла не подключает аккаунты сама по себе.
+You can also give [SKILL.md](skills/telegram-dotagram-setup/SKILL.md) to your agent directly. Installing the skill does not connect your accounts or deploy the bridge.
 
-## Что понадобится
+## What you need
 
-- Telegram и отдельный бот, созданный через официальный BotFather.
-- Рабочая сессия с доступом к ChatGPT Sites и подключению плагина, а также ваш ChatGPT Dot с поддержкой [MCP Events](https://developers.openai.com/plugins/build/mcp-events).
-- Владелец сам вводит токен в защищённом поле хостинга, подтверждает свой Telegram-аккаунт и отправляет тестовую фразу. Токен не нужно пересылать в чат.
+- A dedicated Telegram bot created through the official BotFather.
+- Access to ChatGPT Sites and plugin setup, and a ChatGPT Dot that supports [MCP Events](https://developers.openai.com/plugins/build/mcp-events).
+- The account owner to enter the bot token in the protected hosting secret field, verify the Telegram account, and send the agreed test phrase. Never paste secrets into a chat.
 
-Агент проверит сохранение подписки, затем дождётся одного события и подтверждения от Telegram, что ответ отправлен в ту же личку. После одного ответа тест останавливается. Постоянная переписка включается отдельно по вашему согласию; лимит запусков проверяется на вашей задаче.
+A successful test means an incoming Telegram message triggered the Dot and Telegram accepted a reply in the same bot chat. The one-time test stops after the agreed reply. Ongoing replies require separate approval and are subject to the task's actual run limits.
 
-## Границы и статус
+## What has been tested
 
-Один владелец, личка с одним отдельным ботом. Группы, чужие лички, Telegram Business и импорт истории не входят в этот сценарий. Все проведённые тесты автоответов в личке с ботом прошли: пять отдельных сообщений запустили пять ответов примерно за шесть минут. На следующий день новое сообщение снова запустило автоответ. Установку с нуля по опубликованной версии скилла ещё не проверяли.
+The main workflow is for one owner and one private bot chat. It does not cover groups, other people's private chats, Telegram Business or history import. In the live pilot, five separate messages triggered five replies in about six minutes, and a later message triggered another reply the next day. A fresh install using only the published skill has not yet been independently verified. The add-on documents its own pilot status separately.
 
-Мост [Dotagram](https://github.com/evansumarosenberg/Dotagram) создал Evan Suma Rosenberg. В этом репозитории только инструкция по подключению и проверке, не исходный код моста. Лицензия на материалы этого репозитория: [MIT](LICENSE).
+## Feedback and license
 
+[Open an issue](https://github.com/AlexLejbman/telegram-dotagram-setup/issues/new) or use the [existing feedback thread](https://github.com/AlexLejbman/telegram-dotagram-setup/issues/1). Tell us which workflow you tried, the last step that worked, and whether Telegram returned a reply. Do not share tokens, verification codes, private messages, chat IDs or links with secrets.
 
-## Отзывы
-
-- [Получил автоответ](https://github.com/AlexLejbman/telegram-dotagram-setup/issues/new?title=%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D0%BB%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BE%D1%82%D0%B2%D0%B5%D1%82&body=%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%D0%BB%20%D1%81%20%D0%BD%D1%83%D0%BB%D1%8F%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B4%D0%BE%D0%BB%D0%B6%D0%B0%D0%BB%20%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D1%83%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%BB%D0%BE%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BD%D1%8F%D1%82%D0%BD%D0%B5%D0%B5%3A)
-- [Застрял на шаге](https://github.com/AlexLejbman/telegram-dotagram-setup/issues/new?title=%D0%97%D0%B0%D1%81%D1%82%D1%80%D1%8F%D0%BB%20%D0%BD%D0%B0%20%D1%88%D0%B0%D0%B3%D0%B5&body=%D0%A8%D0%B0%D0%B3%2C%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D0%BE%D0%BC%20%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D0%BB%D1%81%D1%8F%3A%0A%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D1%8F%D1%8F%20%D1%83%D1%81%D0%BF%D0%B5%D1%88%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0%3A%0A%D0%A7%D1%82%D0%BE%20%D0%BE%D0%B6%D0%B8%D0%B4%D0%B0%D0%BB%20%D0%B8%20%D1%87%D1%82%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%BE%D1%88%D0%BB%D0%BE%20(%D0%B1%D0%B5%D0%B7%20%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85)%3A)
-
-Ссылки открывают черновик публичного Issue. Отзыв появится только после отправки. Не добавляйте токены, коды входа, личную переписку, ID аккаунтов или ссылки с ключами.
+[Dotagram](https://github.com/evansumarosenberg/Dotagram) was created by Evan Suma Rosenberg and is distributed separately. This repository's materials are under the [MIT license](LICENSE).
